@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>O Truque do Limão</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #f5f0e8;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(180,220,60,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,200,0,0.15) 0%, transparent 55%),
+    #f8f5ea;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Badge topo */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1d7a30;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  animation: fadeDown .5s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: #aaff55;
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* Headline */
+.headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 7vw, 34px);
+  color: #1a3a1f;
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  animation: fadeDown .55s .05s ease both;
+}
+.headline em {
+  font-style: normal;
+  color: #1d7a30;
+  position: relative;
+  display: inline-block;
+}
+.headline em::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0; right: 0;
+  height: 4px;
+  background: #ffe033;
+  border-radius: 2px;
+  z-index: -1;
+  transform: scaleX(1.04);
+}
+
+/* Sub */
+.sub {
+  font-size: 14px;
+  color: #5a6b4a;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 26px;
+  animation: fadeDown .55s .1s ease both;
+}
+
+/* Imagem limão */
+.lemon-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 10px;
+  animation: fadeUp .7s .15s ease both;
+}
+
+.lemon-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 60%, #fff176 0%, #ffe033 55%, #f5c800 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 12px rgba(255,220,0,0.15),
+    0 0 0 28px rgba(255,220,0,0.07),
+    0 20px 50px rgba(180,140,0,0.25);
+  animation: floatLemon 3.5s ease-in-out infinite;
+}
+
+@keyframes floatLemon {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.lemon-emoji {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 20px rgba(120,100,0,.3));
+  animation: floatLemon 3.5s ease-in-out infinite;
+}
+
+/* Seta animada */
+.arrow-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 22px;
+  animation: fadeUp .6s .3s ease both;
+}
+.arrow-hint span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d7a30;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.arrows svg {
+  display: block;
+  animation: bounceArrow 1s ease-in-out infinite;
+}
+@keyframes bounceArrow {
+  0%,100% { transform: translateY(0); opacity: .5; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* CTA BUTTON */
+.cta-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #1d8c35 0%, #23a840 100%);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(16px, 4.5vw, 20px);
+  text-align: center;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 0 #126124,
+    0 8px 30px rgba(29,140,53,0.45);
+  transition: transform .12s, box-shadow .12s;
+  animation: fadeUp .6s .35s ease both;
+  letter-spacing: .3px;
+  line-height: 1.3;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  60%,100% { left: 140%; }
+}
+
+.cta-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #126124, 0 4px 15px rgba(29,140,53,0.35);
+}
+
+.cta-emoji {
+  display: block;
+  font-size: clamp(13px, 3.5vw, 15px);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  opacity: .9;
+  margin-top: 4px;
+}
+
+/* Rodapé */
+.footer-note {
+  margin-top: 16px;
+  font-size: 11px;
+  color: #8a9a7a;
+  text-align: center;
+  animation: fadeUp .5s .45s ease both;
+}
+
+/* Animações gerais */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile ajuste */
+@media (max-height: 700px) {
+  .lemon-wrap { width: 170px; height: 170px; }
+  .lemon-emoji { font-size: 85px; }
+  .card { padding: 20px 20px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Badge -->
+  <div class="badge">
+    <span class="badge-dot"></span>
+    viral no tiktok
+  </div>
+
+  <!-- Headline -->
+  <h1 class="headline">
+    O truque do<br><em>limão siciliano</em><br>que ninguém te contou
+  </h1>
+
+  <!-- Sub -->
+  <p class="sub">Descubra o que acontece quando você faz isso em jejum</p>
+
+  <!-- Limão -->
+  <div class="lemon-wrap">
+    <div class="lemon-bg"></div>
+    <div class="lemon-emoji">🍋</div>
+  </div>
+
+  <!-- Seta -->
+  <div class="arrow-hint">
+    <span>veja o vídeo completo</span>
+    <div class="arrows">
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
+        <path d="M1 1L11 11L21 1" stroke="#1d7a30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <!-- TROQUE O href PELO LINK DA SUA VSL -->
+  <a class="cta-btn" href="https://programavivamais.online">
+    🍋 Quero ver o truque completo agora
+    <span class="cta-emoji">👆 Clique e assista gratuitamente</span>
+  </a>
+
+  <p class="footer-note">⚠️ O vídeo pode sair do ar a qualquer momento</p>
+
+</div>
+
+</body>
+</html>
